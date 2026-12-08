@@ -1,0 +1,35 @@
+========================================================================
+EVALUATION  (xd_run2)   violent 50, non-violent 50
+ALERT rule: DANGER >= 1.0s (cooldown 8s), first 0s ignored
+========================================================================
+Confusion matrix      TP 41   FN 9   |   FP 11   TN 39
+Accuracy              80.0%   (95% CI 71.1% - 86.7%)
+Precision             78.8%
+Recall (sensitivity)  82.0%   (95% CI 69.2% - 90.2%)
+F1-score              80.4%   (95% CI 71.0% - 87.7%)
+Specificity           78.0%
+False alarm rate      22.0%   (FP / non-violent clips; 95% CI 12.8% - 35.2%)
+Miss rate             18.0%      Balanced accuracy 80.0%
+ROC-AUC (fused)       0.872   (95% CI 0.790 - 0.934)   [max-smoothed score: 0.894]
+ROC-AUC per model     DL 0.788   AST 0.864   ML 0.668   (clip max of each model's calibrated score)
+  (clip MAX scores saturate on long clips -- one spike gives ~1.0 -- so also look at the time-averaged ones:)
+ROC-AUC, mean score   fused 0.874   DL 0.786   AST 0.901   ML 0.813   [fraction of time fused >= threshold: 0.874]
+False alarms          48 alerts on non-violent footage = 0.96 per clip, 31.5 per hour (1.53 h)
+
+Operating points on the ROC curve (score = sustained fused score):
+  best Youden J   threshold 0.57:  recall 84.0%, false alarm rate 18.0%
+  best F1         threshold 0.57:  F1 83.2%
+  false alarm rate <=  1%:  recall 12.0% at threshold 0.96
+  false alarm rate <=  5%:  recall 28.0% at threshold 0.94
+  false alarm rate <= 10%:  recall 64.0% at threshold 0.64
+
+Persistence sweep (how long DANGER must last before an ALERT):
+   T(s)   accuracy  precision  recall    F1      false-alarm-rate
+   0.0      82.0%     75.0%    96.0%   84.2%     32.0%
+   0.5      80.0%     76.8%    86.0%   81.1%     26.0%
+   1.0      80.0%     78.8%    82.0%   80.4%     22.0%
+   1.5      77.0%     81.4%    70.0%   75.3%     16.0%
+   2.0      78.0%     83.3%    70.0%   76.1%     14.0%
+
+False-alarm clips (11): Normal_Bullet.in.the.Head.1990___00-03-59_00-04-40_label_A, Normal_God.Bless.America.2011___01-23-13_01-25-31_label_A, Normal_v=1202rYvw7go___1_label_A, Normal_v=EToznHwS0OA___1_label_A, Normal_v=Ehh8ZdIMMj4___1_label_A, Normal_v=L2Qs4KyW-Co___1_label_A, Normal_v=Wc2QW06H48M___1_label_A, Normal_v=ZpWR_YZNZTM___1_label_A, Normal_v=gxrLosPS27c___1_label_A, Normal_v=n0AhGnEjako___1_label_A, Normal_v=p2ggHwtb-Zg___00-21-00_00-24-00_label_A
+Missed clips (9): Fighting_Deadpool.2016___0-18-58_0-19-20_label_B1-0-0, Fighting_Fast.Furious.6.2013___01-38-33_01-39-20_label_B1-0-0, Fighting_Kingsman.The.Golden.Circle.2017___00-35-55_00-36-35_label_B1-0-0, Fighting_Mission.Impossible.Ghost.Protocol.2011___01-56-52_01-57-03_label_B1-0-0, Fighting_New.Kids.Turbo.2010___00-50-13_00-50-34_label_B1-0-0, Fighting_Sin.City.2005___0-06-42_0-07-06_label_B1-0-0, Fighting_Skyfall.2012___02-08-44_02-09-17_label_B1-0-0, Fighting_v=rXWOpZ7W2fA___1_label_B1-0-0, Riot_Tropa.de.Elite.2.2010___00-13-41_00-14-56_label_B4-0-0

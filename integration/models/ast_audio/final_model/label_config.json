@@ -1,0 +1,12 @@
+{
+  "label2id": {
+    "non_violence": 0,
+    "violence": 1
+  },
+  "id2label": {
+    "0": "non_violence",
+    "1": "violence"
+  },
+  "violence_class_idx": 1,
+  "target_sr": 16000
+}

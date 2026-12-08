@@ -1,0 +1,124 @@
+{
+  "n_violent": 200,
+  "n_nonviolent": 200,
+  "failed_clips": 0,
+  "confusion": {
+    "tp": 161,
+    "fp": 40,
+    "tn": 160,
+    "fn": 39
+  },
+  "accuracy": 0.8025,
+  "precision": 0.8009950248756219,
+  "recall": 0.805,
+  "specificity": 0.8,
+  "f1": 0.8029925187032418,
+  "false_alarm_rate": 0.2,
+  "miss_rate": 0.195,
+  "balanced_accuracy": 0.8025,
+  "roc_auc_sustained": 0.878625,
+  "roc_auc_max_smoothed": 0.889075,
+  "roc_auc_dl": 0.8251499999999999,
+  "roc_auc_ast": 0.84975,
+  "roc_auc_ml": 0.68325,
+  "roc_auc_mean_fused": 0.8774749999999999,
+  "roc_auc_frac_high": 0.877175,
+  "roc_auc_mean_dl": 0.8131250000000001,
+  "roc_auc_mean_ast": 0.8703500000000001,
+  "roc_auc_mean_ml": 0.8142250000000001,
+  "alerts_per_nonviolent_clip": 0.825,
+  "alerts_per_hour_nonviolent": 27.8533245803245,
+  "nonviolent_hours": 5.923888888888886,
+  "ci95": {
+    "auc": [
+      0.8426430075781506,
+      0.9105848233444898
+    ],
+    "f1": [
+      0.7541813493768802,
+      0.8450838044896458
+    ],
+    "accuracy": [
+      0.7606869088608799,
+      0.8385579435763133
+    ],
+    "recall": [
+      0.744558352034882,
+      0.8539455843549424
+    ],
+    "false_alarm_rate": [
+      0.15045120743928825,
+      0.26085639611170436
+    ]
+  },
+  "settings": {
+    "min_danger_s": 1.0,
+    "skip_start_s": 0.0,
+    "cooldown_s": 8.0,
+    "fusion_weights": {
+      "dl": 0.4,
+      "ast": 0.4,
+      "ml": 0.2
+    },
+    "fusion_threshold": 0.55,
+    "ema_alpha": 0.4,
+    "live_align_skew_s": 1.0
+  },
+  "sweep": [
+    {
+      "accuracy": 0.8225,
+      "precision": 0.7676348547717843,
+      "recall": 0.925,
+      "specificity": 0.72,
+      "f1": 0.8390022675736961,
+      "false_alarm_rate": 0.28,
+      "miss_rate": 0.075,
+      "balanced_accuracy": 0.8225,
+      "T": 0.0
+    },
+    {
+      "accuracy": 0.805,
+      "precision": 0.7850467289719626,
+      "recall": 0.84,
+      "specificity": 0.77,
+      "f1": 0.8115942028985507,
+      "false_alarm_rate": 0.23,
+      "miss_rate": 0.16,
+      "balanced_accuracy": 0.8049999999999999,
+      "T": 0.5
+    },
+    {
+      "accuracy": 0.8025,
+      "precision": 0.8009950248756219,
+      "recall": 0.805,
+      "specificity": 0.8,
+      "f1": 0.8029925187032418,
+      "false_alarm_rate": 0.2,
+      "miss_rate": 0.195,
+      "balanced_accuracy": 0.8025,
+      "T": 1.0
+    },
+    {
+      "accuracy": 0.7775,
+      "precision": 0.8135593220338984,
+      "recall": 0.72,
+      "specificity": 0.835,
+      "f1": 0.7639257294429708,
+      "false_alarm_rate": 0.165,
+      "miss_rate": 0.28,
+      "balanced_accuracy": 0.7775,
+      "T": 1.5
+    },
+    {
+      "accuracy": 0.7775,
+      "precision": 0.8208092485549133,
+      "recall": 0.71,
+      "specificity": 0.845,
+      "f1": 0.7613941018766756,
+      "false_alarm_rate": 0.155,
+      "miss_rate": 0.29,
+      "balanced_accuracy": 0.7775,
+      "T": 2.0
+    }
+  ]
+}

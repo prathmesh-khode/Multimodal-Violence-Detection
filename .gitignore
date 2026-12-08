@@ -1,0 +1,68 @@
+# ---------- Secrets (NEVER commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Python virtual environments ----------
+.venv/
+venv/
+env/
+ENV/
+# the integration venv (a folder named "integration" inside integration/)
+/integration/integration/
+pyvenv.cfg
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# ---------- Node / frontend ----------
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+
+# ---------- Runtime output: logs, clips, alert history ----------
+logs/
+*.log
+*.csv
+alert_events.json
+alert_events.json.*
+system_status.json
+event_clips/
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.wav
+
+# ---------- Camera configuration (contains RTSP URLs with passwords) ----------
+# Adjust to the real path of CAMERA_CONFIG_FILE in backend/app/config.py
+cameras.json
+**/data/cameras*.json
+
+# ---------- Model weights / large artefacts ----------
+# These are usually >100 MB, which GitHub rejects. See README ("Model files").
+# To track them with Git LFS instead, delete the matching line and run: git lfs track "*.pt"
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.h5
+*.joblib
+*.pkl
+*.bin
+*.npy
+*.npz
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp

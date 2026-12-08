@@ -1,0 +1,43 @@
+# ============================================================
+#  docker/docker-compose.yml — PC integration stack
+#  Run from the integration/ root: docker compose -f docker/docker-compose.yml up
+# ============================================================
+
+version: "3.8"
+
+services:
+
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: violence-mqtt
+    ports:
+      - "1883:1883"
+    restart: unless-stopped
+
+  orchestrator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.pc
+    container_name: violence-orchestrator
+    depends_on:
+      - mqtt-broker
+    environment:
+      - RTSP_SOURCE=rtsp://<camera_ip>/stream
+      - ML_PROJECT_PATH=/external/violence_detection_ml
+      - MQTT_BROKER=mqtt-broker
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../models:/app/models
+      - ../logs:/app/logs
+      - ${ML_PROJECT_HOST_PATH:-../../violence_detection_ml}:/external/violence_detection_ml:ro
+      - ../calibration/calibrators:/app/calibration/calibrators
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    command: >
+      python3 -m pipeline.orchestrator --source ${RTSP_SOURCE:-0}

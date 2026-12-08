@@ -1,0 +1,35 @@
+========================================================================
+EVALUATION  (xd_run2)   violent 200, non-violent 200
+ALERT rule: DANGER >= 1.0s (cooldown 8s), first 0s ignored
+========================================================================
+Confusion matrix      TP 161   FN 39   |   FP 40   TN 160
+Accuracy              80.2%   (95% CI 76.1% - 83.9%)
+Precision             80.1%
+Recall (sensitivity)  80.5%   (95% CI 74.5% - 85.4%)
+F1-score              80.3%   (95% CI 75.4% - 84.5%)
+Specificity           80.0%
+False alarm rate      20.0%   (FP / non-violent clips; 95% CI 15.0% - 26.1%)
+Miss rate             19.5%      Balanced accuracy 80.2%
+ROC-AUC (fused)       0.879   (95% CI 0.843 - 0.911)   [max-smoothed score: 0.889]
+ROC-AUC per model     DL 0.825   AST 0.850   ML 0.683   (clip max of each model's calibrated score)
+  (clip MAX scores saturate on long clips -- one spike gives ~1.0 -- so also look at the time-averaged ones:)
+ROC-AUC, mean score   fused 0.877   DL 0.813   AST 0.870   ML 0.814   [fraction of time fused >= threshold: 0.877]
+False alarms          165 alerts on non-violent footage = 0.82 per clip, 27.9 per hour (5.92 h)
+
+Operating points on the ROC curve (score = sustained fused score):
+  best Youden J   threshold 0.53:  recall 86.5%, false alarm rate 22.5%
+  best F1         threshold 0.53:  F1 82.8%
+  false alarm rate <=  1%:  recall 12.0% at threshold 0.96
+  false alarm rate <=  5%:  recall 45.5% at threshold 0.84
+  false alarm rate <= 10%:  recall 63.0% at threshold 0.65
+
+Persistence sweep (how long DANGER must last before an ALERT):
+   T(s)   accuracy  precision  recall    F1      false-alarm-rate
+   0.0      82.2%     76.8%    92.5%   83.9%     28.0%
+   0.5      80.5%     78.5%    84.0%   81.2%     23.0%
+   1.0      80.2%     80.1%    80.5%   80.3%     20.0%
+   1.5      77.8%     81.4%    72.0%   76.4%     16.5%
+   2.0      77.8%     82.1%    71.0%   76.1%     15.5%
+
+False-alarm clips (40): Normal_Be.with.You.2018___00-16-18_00-18-09_label_A, Normal_Bullet.in.the.Head.1990___00-03-59_00-04-40_label_A, Normal_City.Of.Men.2007___01-36-01_01-37-31_label_A, Normal_Election.2005___00-03-35_00-05-05_label_A, Normal_God.Bless.America.2011___01-23-13_01-25-31_label_A, Normal_Good.Will.Hunting.1997___00-08-55_00-10-50_label_A, Normal_The.Notebook.2004___00-20-35_00-23-06_label_A, Normal_Tropa.de.Elite.2007___00-52-33_00-54-35_label_A, Normal_v=-tqHsoEoUyY___1_label_A, Normal_v=0LEefpIPBHA___1_label_A, Normal_v=1202rYvw7go___1_label_A, Normal_v=2JJ9d97sd64___1_label_A, Normal_v=6cvZOGzfqWU___1_label_A, Normal_v=DdIA1Owbcdc___1_label_A, Normal_v=EToznHwS0OA___1_label_A, Normal_v=Ehh8ZdIMMj4___1_label_A, Normal_v=GnN9VTh_s2A___1_label_A, Normal_v=Hd_2Y29_FLU___1_label_A, Normal_v=I7oSupyExVY___1_label_A, Normal_v=JHsfKFF9Oag___1_label_A, Normal_v=KEh6EOQvQO0___1_label_A, Normal_v=L2Qs4KyW-Co___1_label_A, Normal_v=NjI-AuzKgMc___1_label_A, Normal_v=ODGDLQ0TT3M___1_label_A, Normal_v=QBfO3qfo7zg___1_label_A, Normal_v=QozLwYYVotY___1_label_A, Normal_v=RRiN5W9XwJE___1_label_A, Normal_v=SmFpAAHmoII___1_label_A, Normal_v=Wc2QW06H48M___1_label_A, Normal_v=X60PecZRLGE___1_label_A, Normal_v=ZpWR_YZNZTM___1_label_A, Normal_v=cvEJ5WFk2KE___00-06-00_00-09-00_label_A, Normal_v=enYITYwvPAQ___00-27-00_00-30-00_label_A, Normal_v=gxrLosPS27c___1_label_A, Normal_v=ibYV3e17R5c___1_label_A, Normal_v=ldnLxTablA8___1_label_A, Normal_v=mfFYGFJhBI4___1_label_A, Normal_v=n0AhGnEjako___1_label_A, Normal_v=p2ggHwtb-Zg___00-21-00_00-24-00_label_A, Normal_v=p2ggHwtb-Zg___00-24-00_00-27-00_label_A
+Missed clips (39): Abuse_City.of.God.2002___00-37-20_00-38-02_label_B5-0-0, Abuse_Election.2005___00-47-57_00-50-54_label_B5-0-0, Abuse_Operation.Red.Sea.2018___01-20-58_01-22-00_label_B5-0-0, Abuse_Sin.City.2005___0-22-04_0-22-18_label_B5-0-0, Fighting_Casino.Royale.2006___01-17-29_01-17-46_label_B1-0-0, Fighting_Deadpool.2016___0-18-58_0-19-20_label_B1-0-0, Fighting_Fast.Furious.2009___00-25-59_00-26-25_label_B1-0-0, Fighting_Fast.Furious.6.2013___01-03-25_01-04-59_label_B1-0-0, Fighting_Fast.Furious.6.2013___01-38-33_01-39-20_label_B1-0-0, Fighting_GoldenEye.1995___00-24-53_00-25-06_label_B1-0-0, Fighting_GoldenEye.1995___02-02-15_02-02-47_label_B1-0-0, Fighting_Haywire.2011___01-20-20_01-21-57_label_B1-0-0, Fighting_IP.Man.2.2010___00-07-14_00-09-13_label_B1-0-0, Fighting_Ip.Man.3.2015___00-17-51_00-18-51_label_B1-0-0, Fighting_Ip.Man.3.2015___00-44-45_00-45-08_label_B1-0-0, Fighting_Kill.Bill.Vol.1.2003___01-17-20_01-20-20_label_B1-0-0, Fighting_Kingsman.The.Golden.Circle.2017___00-35-55_00-36-35_label_B1-0-0, Fighting_Mission.Impossible.Ghost.Protocol.2011___01-54-24_01-54-50_label_B1-0-0, Fighting_Mission.Impossible.Ghost.Protocol.2011___01-56-52_01-57-03_label_B1-0-0, Fighting_Mission.Impossible.II.2000___01-29-30_01-29-44_label_B1-0-0, Fighting_Mission.Impossible.II.2000___01-32-56_01-33-25_label_B1-0-0, Fighting_Mission.Impossible.V.Rogue.Nation.2015___00-14-40_00-17-12_label_B1-0-0, Fighting_New.Kids.Turbo.2010___00-22-35_00-23-14_label_B1-0-0, Fighting_New.Kids.Turbo.2010___00-50-13_00-50-34_label_B1-0-0, Fighting_Quantum.Of.Solace.2008___01-19-30_01-20-05_label_B1-0-0, Fighting_Salt.2010___00-17-40_00-18-16_label_B1-0-0, Fighting_Sin.City.2005___0-06-42_0-07-06_label_B1-0-0, Fighting_Skyfall.2012___02-08-44_02-09-17_label_B1-0-0, Fighting_Taken.2.UNRATED.EXTENDED.2012___01-18-40_01-19-00_label_B1-0-0, Fighting_Taken.3.2014___01-04-50_01-05-05_label_B1-0-0, Fighting_Taken.3.2014___01-19-13_01-19-30_label_B1-0-0, Fighting_The.Bourne.Identity.2002___0-19-53_0-21-48_label_B1-0-0, Fighting_The.Bourne.Identity.2002___01-45-00_01-45-46_label_B1-0-0, Fighting_The.Fast.and.the.Furious.2001___00-52-18_00-53-36_label_B1-0-0, Fighting_Young.And.Dangerous.IV.1997___01-32-04_01-32-58_label_B1-0-0, Fighting_v=rXWOpZ7W2fA___1_label_B1-0-0, Riot_Tropa.de.Elite.2.2010___00-13-41_00-14-56_label_B4-0-0, Riot_v=YKtw6uLEGps___1_label_B4-0-0, Riot_v=lpkL0Y1MhA8___1_label_B4-0-0

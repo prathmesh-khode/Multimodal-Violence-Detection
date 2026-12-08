@@ -1,0 +1,96 @@
+﻿|-- calibration
+|   |-- calibrators
+|   |   |-- .gitkeep
+|   |   |-- ast_calibrator.pkl
+|   |   |-- dl_calibrator.pkl
+|   |   |-- ml_calibrator.pkl
+|   |-- __init__.py
+|   |-- calibrator_utils.py
+|   |-- metrices_report.py
+|   |-- run_calibration_ast.py
+|   |-- run_calibration_dl.py
+|   |-- run_calibration_ml.py
+|-- docker
+|   |-- docker-compose.yml
+|   |-- Dockerfile.pc
+|-- fusion
+|   |-- __init__.py
+|   |-- fusion_engine.py
+|   |-- train_fusion_weights.py
+|-- logs
+|   |-- .gitkeep
+|   |-- alerts.csv
+|   |-- compare_fanout.csv
+|   |-- compare_mlpaced.csv
+|   |-- longer_clip_results.csv
+|-- models
+|   |-- ast_audio
+|   |   |-- final_model
+|   |   |   |-- .gitkeep
+|   |   |   |-- config.json
+|   |   |   |-- label_config.json
+|   |   |   |-- model.safetensors
+|   |   |   |-- preprocessor_config.json
+|   |   |   |-- training_args.bin
+|   |-- dl_r3d18
+|   |   |-- .gitkeep
+|   |   |-- best_model.pt
+|   |-- ml_xgb
+|   |   |-- .gitkeep
+|   |   |-- pca.pkl
+|   |   |-- scaler.pkl
+|   |   |-- xgb_model.json
+|-- pipeline
+|   |-- __init__.py
+|   |-- alert_logger.py
+|   |-- event_logger.py
+|   |-- event_manager.py
+|   |-- event_manager_CLIP_MODE.py
+|   |-- event_manager_ml_paced.py
+|   |-- orchestrator.py
+|   |-- orchestrator_event_CLIP_MODE.py
+|   |-- orchestrator_event_sync.py
+|   |-- orchestrator_ml_paced.py
+|   |-- rtsp_capture.py
+|   |-- stream_buffers.py
+|-- wrappers
+|   |-- __init__.py
+|   |-- ast_wrapper.py
+|   |-- dl_wrapper.py
+|   |-- ml_wrapper.py
+|-- check_audio.py
+|-- compare_sync_designs.py
+|-- config.py
+|-- diag.py
+|-- diag_assist.py
+|-- diag_ast_file.py
+|-- diag_latency.py
+|-- events.csv
+|-- profile
+|-- profile_a1.py
+|-- profile_a1_detailed.py
+|-- profile_baseline.py
+|-- profile_farneback.py
+|-- profile_farneback_feature_impact.py
+|-- profile_full_breakdown.py
+|-- profile_ml_stages.py
+|-- profile_ml_wrapper.py
+|-- profile_stream_a.py
+|-- profile_streams.py
+|-- profile_yolo_calls.py
+|-- profile_yolo_calls2.py
+|-- README_SYNC_UPDATE.md
+|-- real_vs_synthetic.py
+|-- requirements.txt
+|-- results.csv
+|-- sample1.mp4
+|-- sample2.mp4
+|-- sample3.mp4
+|-- sample4.mp4
+|-- SETUP_GUIDE.md
+|-- structure.txt
+|-- test_ml.py
+|-- test_ml_paced.py
+|-- test_out.raw
+|-- validate_predict.py
+|-- yolov8n.pt

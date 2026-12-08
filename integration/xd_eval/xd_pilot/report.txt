@@ -1,0 +1,35 @@
+========================================================================
+EVALUATION  (xd_pilot)   violent 5, non-violent 5
+ALERT rule: DANGER >= 1.0s (cooldown 8s), first 0s ignored
+========================================================================
+Confusion matrix      TP 4   FN 1   |   FP 4   TN 1
+Accuracy              50.0%   (95% CI 23.7% - 76.3%)
+Precision             50.0%
+Recall (sensitivity)  80.0%   (95% CI 37.6% - 96.4%)
+F1-score              61.5%   (95% CI 22.2% - 85.7%)
+Specificity           20.0%
+False alarm rate      80.0%   (FP / non-violent clips; 95% CI 37.6% - 96.4%)
+Miss rate             20.0%      Balanced accuracy 50.0%
+ROC-AUC (fused)       0.680   (95% CI 0.250 - 1.000)   [max-smoothed score: 0.680]
+ROC-AUC per model     DL 0.560   AST 0.800   ML 0.600   (clip max of each model's calibrated score)
+  (clip MAX scores saturate on long clips -- one spike gives ~1.0 -- so also look at the time-averaged ones:)
+ROC-AUC, mean score   fused 0.680   DL 0.480   AST 0.840   ML 0.560   [fraction of time fused >= threshold: 0.640]
+False alarms          24 alerts on non-violent footage = 4.80 per clip, 130.7 per hour (0.18 h)
+
+Operating points on the ROC curve (score = sustained fused score):
+  best Youden J   threshold 0.96:  recall 40.0%, false alarm rate 0.0%
+  best F1         threshold 0.73:  F1 72.7%
+  false alarm rate <=  1%:  recall 40.0% at threshold 0.96
+  false alarm rate <=  5%:  recall 40.0% at threshold 0.96
+  false alarm rate <= 10%:  recall 40.0% at threshold 0.96
+
+Persistence sweep (how long DANGER must last before an ALERT):
+   T(s)   accuracy  precision  recall    F1      false-alarm-rate
+   0.0      60.0%     55.6%   100.0%   71.4%     80.0%
+   0.5      60.0%     55.6%   100.0%   71.4%     80.0%
+   1.0      50.0%     50.0%    80.0%   61.5%     80.0%
+   1.5      60.0%     57.1%    80.0%   66.7%     60.0%
+   2.0      60.0%     57.1%    80.0%   66.7%     60.0%
+
+False-alarm clips (4): Normal_Bullet.in.the.Head.1990___00-03-59_00-04-40_label_A, Normal_Your.Name.2016___01-01-20_01-04-00_label_A, Normal_v=ZpWR_YZNZTM___1_label_A, Normal_v=gxrLosPS27c___1_label_A
+Missed clips (1): Fighting_Fast.Furious.6.2013___01-38-33_01-39-20_label_B1-0-0
